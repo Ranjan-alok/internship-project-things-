@@ -1,0 +1,87 @@
+
+/* Accessible color contrast */
+:root {
+  --background: #ffffff;
+  --text: #1a1a1a;
+  --primary: #0645ad;
+  --primary-hover: #003078;
+  --focus: #ffbf47;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Accessible headings */
+h1, h2, h3 {
+  color: #111111;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #555555;
+}
+
+button {
+  background: var(--primary);
+  color: #ffffff;
+  border: 2px solid transparent;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+button[aria-selected="true"] {
+  background: #003078;
+  border-bottom: 4px solid #ffbf47;
+}
+
+/* Keyboard focus indicator */
+button:focus-visible,
+input:focus-visible,
+[role="tabpanel"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Form */
+input {
+  display: block;
+  padding: 12px;
+  margin: 10px 0;
+  border: 2px solid #555555;
+  border-radius: 4px;
+  font-size: 16px;
+  max-width: 100%;
+}
+
+/* Tab panel */
+[role="tabpanel"] {
+  padding: 20px;
+  border: 1px solid #555555;
+  margin-top: 12px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

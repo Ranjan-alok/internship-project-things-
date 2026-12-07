@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Audit Demo</title>
+  <link rel="stylesheet" href="day4_2.css">
+</head>
+<body>
+
+  <header>
+    <h1>Web Accessibility Demo</h1>
+    <p>Accessible, keyboard-friendly web interface.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="tabs-heading">
+      <h2 id="tabs-heading">Accessible Tabs</h2>
+
+      <div class="tabs" role="tablist"
+           aria-label="Information sections">
+
+        <button role="tab"
+          id="tab-home"
+          aria-selected="true"
+          aria-controls="panel-home"
+          tabindex="0">
+          Home
+        </button>
+
+        <button role="tab"
+          id="tab-about"
+          aria-selected="false"
+          aria-controls="panel-about"
+          tabindex="-1">
+          About
+        </button>
+
+        <button role="tab"
+          id="tab-contact"
+          aria-selected="false"
+          aria-controls="panel-contact"
+          tabindex="-1">
+          Contact
+        </button>
+      </div>
+
+      <div id="panel-home"
+        role="tabpanel"
+        aria-labelledby="tab-home"
+        tabindex="0">
+        <h3>Home</h3>
+        <p>Welcome to our accessible website.</p>
+      </div>
+
+      <div id="panel-about"
+        role="tabpanel"
+        aria-labelledby="tab-about"
+        tabindex="0"
+        hidden>
+        <h3>About</h3>
+        <p>Learn about our accessibility standards.</p>
+      </div>
+
+      <div id="panel-contact"
+        role="tabpanel"
+        aria-labelledby="tab-contact"
+        tabindex="0"
+        hidden>
+        <h3>Contact</h3>
+        <p>Contact us for more information.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Accessible Form</h2>
+
+      <form>
+        <label for="email">Email Address</label>
+
+        <input
+          type="email"
+          id="email"
+          name="email"
+          aria-label="Enter your email address"
+          placeholder="example@email.com"
+          required>
+
+        <button type="submit" aria-label="Submit email form">
+          Submit
+        </button>
+      </form>
+    </section>
+
+    <section aria-label="Accessibility information">
+      <button
+        type="button"
+        aria-label="Open accessibility information">
+        Accessibility Info
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Accessibility Demo</p>
+  </footer>
+
+  <script src="day4_2.js"></script>
+</body>
+</html>
