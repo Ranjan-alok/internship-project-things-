@@ -1,0 +1,284 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7fb;
+    color: #243247;
+}
+
+.header {
+    text-align: center;
+    padding: 35px 15px;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #243b55,
+        #426b91
+    );
+}
+
+.header h1 {
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.search-section {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+input {
+    padding: 13px;
+    width: 320px;
+    border: 1px solid #d5dce5;
+    border-radius: 9px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: #426b91;
+    box-shadow: 0 0 0 4px #426b9120;
+}
+
+button {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 9px;
+    background: #243b55;
+    color: white;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:hover {
+    background: #426b91;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px #243b5530;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #0000000a;
+
+    animation: cardEnter 0.5s ease both;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px #243b5520;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+
+    transition: transform 0.4s ease;
+}
+
+.card:hover img {
+    transform: scale(1.04);
+}
+
+.card h3 {
+    color: #243b55;
+    margin: 14px 0 10px;
+}
+
+.card p {
+    margin: 7px 0;
+    color: #667085;
+}
+
+/* Card entrance animation */
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading skeleton */
+
+.skeleton {
+    height: 320px;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        90deg,
+        #e8edf3 25%,
+        #f8fafc 50%,
+        #e8edf3 75%
+    );
+
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Toast notifications */
+
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    min-width: 260px;
+    max-width: 360px;
+    padding: 15px 20px;
+    color: white;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 25px #00000025;
+
+    animation: toastEnter 0.35s ease forwards;
+}
+
+.toast.success {
+    background: #16865c;
+}
+
+.toast.error {
+    background: #d94343;
+}
+
+.toast.info {
+    background: #356caa;
+}
+
+.toast.removing {
+    animation: toastExit 0.3s ease forwards;
+}
+
+@keyframes toastEnter {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastExit {
+    to {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #243b55;
+    color: white;
+    margin-top: 50px;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .search-box {
+        flex-direction: column;
+    }
+
+    input {
+        width: 100%;
+    }
+
+    .toast-container {
+        left: 12px;
+        right: 12px;
+        top: 12px;
+    }
+
+    .toast {
+        max-width: none;
+    }
+}
