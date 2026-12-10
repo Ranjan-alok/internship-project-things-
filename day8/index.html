@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Library Management System demo with saved filters and bookmarks.">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>📚 Library Management System</h1>
+    <p>Explore the collection and save your favourites</p>
+  </header>
+
+  <main class="container">
+    <section class="search-section" aria-labelledby="searchHeading">
+      <h2 id="searchHeading">Explore Collection</h2>
+      <label for="searchInput">Search by name</label>
+      <div class="search-box">
+        <input id="searchInput" type="search" maxlength="100"
+          placeholder="Enter a name..." autocomplete="off">
+        <button id="searchBtn" type="button">Search</button>
+        <button id="resetBtn" type="button" class="secondary">Reset</button>
+      </div>
+      <div class="filters">
+        <label>Status
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="alive">Alive</option>
+            <option value="dead">Dead</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </label>
+        <label>Species
+          <select id="speciesFilter"><option value="all">All species</option></select>
+        </label>
+        <button id="savedBtn" type="button" class="secondary">Saved Items</button>
+      </div>
+      <p class="persistence-note">Filters and saved items persist between visits. Your unfinished search is kept for this browser tab session.</p>
+    </section>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <section aria-labelledby="collectionHeading">
+      <div class="section-heading">
+        <h2 id="collectionHeading">Available Collection</h2>
+        <span id="resultCount" aria-live="polite">Loading…</span>
+      </div>
+      <div id="loadingContainer" class="card-container"></div>
+      <div id="cardContainer" class="card-container"></div>
+    </section>
+  </main>
+
+  <footer><p>Library Management System | State Persistence — Level 8</p></footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
